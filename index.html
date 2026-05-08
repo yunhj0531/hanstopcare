@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>한스톱케어</title>
+<style>
+  :root {
+    --bg-primary: #0A1228;
+    --bg-secondary: #152040;
+    --bg-card: #1E2B4D;
+    --bg-card-light: #243355;
+    --gold: #C9A961;
+    --gold-light: #DFC07A;
+    --gold-dark: #A88840;
+    --blue-accent: #5BC0EB;
+    --teal-accent: #5FCEA8;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8C5D6;
+    --text-muted: #7A8BA0;
+    --border: rgba(201, 169, 97, 0.2);
+    --border-card: rgba(255,255,255,0.07);
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── App Shell ── */
+  .app-shell {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+  }
+
+  /* ── Screens ── */
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Splash Screen ── */
+  #screen-splash {
+    background: linear-gradient(160deg, #060D1F 0%, #0A1228 40%, #152040 100%);
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .splash-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .splash-bg-circle.c1 {
+    width: 400px; height: 400px;
+    background: var(--gold);
+    top: -120px; right: -100px;
+  }
+  .splash-bg-circle.c2 {
+    width: 280px; height: 280px;
+    background: var(--blue-accent);
+    bottom: 80px; left: -80px;
+  }
+
+  .splash-top {
+    padding-top: 80px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .splash-logo-mark {
+    width: 60px; height: 60px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .splash-logo-mark svg { width: 100%; height: 100%; }
+
+  .splash-brand {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .splash-brand-en {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .splash-divider {
+    width: 48px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 32px auto;
+  }
+
+  .splash-tagline {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: -0.3px;
+    word-break: keep-all;
+  }
+  .splash-tagline strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    display: inline;
+    font-size: 18px;
+  }
+
+  .splash-bottom {
+    width: 100%;
+    padding-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .splash-guarantee {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .splash-guarantee-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .splash-guarantee-item .num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .splash-guarantee-item .label {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .splash-guarantee-sep {
+    width: 1px; height: 32px;
+    background: var(--border);
+  }
+
+  .btn-start {
+    width: 100%;
+    height: 56px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(201,169,97,0.35);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-start:active { transform: scale(0.98); opacity: 0.92; }
+  .btn-start .arrow { font-size: 18px; }
+
+  .splash-terms {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* ── Header ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,18,40,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-card);
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border-card);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    position: relative;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .header-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .header-btn:active { background: rgba(255,255,255,0.10); transform: scale(0.95); }
+  .header-btn.active { color: var(--gold); background: rgba(201,169,97,0.10); border-color: rgba(201,169,97,0.25); }
+
+  /* ── Back Button ── */
+  .header-back {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border-card);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .header-back svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .header-back:active { background: rgba(255,255,255,0.10); transform: scale(0.95); }
+
+  .badge {
+    position: absolute;
+    top: 6px; right: 6px;
+    width: 8px; height: 8px;
+    background: #FF4757;
+    border-radius: 50%;
+    border: 2px solid var(--bg-primary);
+  }
+
+  /* ── Scroll Content ── */
+  .scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 32px;
+  }
+  .scroll-content::-webkit-scrollbar { display: none; }
+
+  /* ── Section ── */
+  .section { padding: 0 20px; margin-bottom: 28px; }
+  .section:first-child { margin-top: 20px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+  .section-more {
+    font-size: 12px;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px 0;
+  }
+
+  /* ── Dashboard Hero ── */
+  .dashboard-hero {
+    margin: 20px 20px 0;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dashboard-hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(201,169,97,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-greeting {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .hero-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero-name span { color: var(--gold); }
+
+  .progress-section { margin-bottom: 12px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label .title {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .progress-label .pct {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat .lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .stat-done { color: var(--teal-accent); }
+  .stat-ing  { color: var(--blue-accent); }
+  .stat-wait { color: var(--text-muted); }
+
+  /* ── Quick Menu Grid ── */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quick-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quick-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .quick-card:active { background: var(--bg-card-light); transform: scale(0.98); }
+  .quick-card:active::after { opacity: 1; }
+
+  .quick-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .icon-gold   { background: rgba(201,169,97,0.15); }
+  .icon-blue   { background: rgba(91,192,235,0.15); }
+  .icon-teal   { background: rgba(95,206,168,0.15); }
+  .icon-purple { background: rgba(155,122,255,0.15); }
+
+  .quick-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    letter-spacing: -0.2px;
+  }
+  .quick-card-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .quick-card-arrow {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: auto;
+    align-self: flex-end;
+  }
+
+  /* ── Urgent Items ── */
+  .urgent-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .urgent-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .urgent-item:active { background: var(--bg-card-light); }
+
+  .urgent-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-red    { background: #FF4757; }
+  .dot-orange { background: #FFA502; }
+  .dot-blue   { background: var(--blue-accent); }
+
+  .urgent-info { flex: 1; min-width: 0; }
+  .urgent-title {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .urgent-deadline {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .urgent-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .tag-red    { background: rgba(255,71,87,0.15);  color: #FF6B7A; }
+  .tag-orange { background: rgba(255,165,2,0.15);  color: #FFA502; }
+  .tag-blue   { background: rgba(91,192,235,0.15); color: var(--blue-accent); }
+
+  /* ── Info Register Screen ── */
+  .info-categories { display: flex; flex-direction: column; gap: 12px; }
+
+  .info-category-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .info-cat-header {
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .info-cat-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .info-cat-text { flex: 1; }
+  .info-cat-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .info-cat-sub { font-size: 11px; color: var(--text-muted); }
+  .info-cat-count {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .info-cat-chevron {
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .info-cat-items {
+    border-top: 1px solid var(--border-card);
+    padding: 12px 18px;
+    display: none;
+  }
+  .info-cat-items.open { display: block; }
+
+  .info-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .info-item-row:last-child { border-bottom: none; }
+  .info-item-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-item-label::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold-dark);
+    flex-shrink: 0;
+  }
+  .info-item-status {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .status-registered {
+    background: rgba(95,206,168,0.15);
+    color: var(--teal-accent);
+  }
+  .status-empty {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+  }
+
+  .btn-add-info {
+    width: 100%;
+    height: 48px;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-add-info:active { background: rgba(201,169,97,0.05); }
+
+  /* ── Process Screen ── */
+  .process-timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-group { margin-bottom: 24px; }
+  .timeline-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .timeline-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-urgent   { background: rgba(255,71,87,0.15);  color: #FF6B7A; }
+  .badge-week     { background: rgba(255,165,2,0.15);  color: #FFA502; }
+  .badge-month    { background: rgba(91,192,235,0.15); color: var(--blue-accent); }
+  .badge-longterm { background: rgba(255,255,255,0.08); color: var(--text-muted); }
+
+  .timeline-line { flex: 1; height: 1px; background: var(--border-card); }
+
+  .process-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .process-item:active { background: var(--bg-card-light); }
+
+  .process-check {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .process-check.done {
+    background: var(--teal-accent);
+    border-color: var(--teal-accent);
+    color: var(--bg-primary);
+  }
+  .process-check.ing {
+    border-color: var(--blue-accent);
+    background: rgba(91,192,235,0.1);
+    color: var(--blue-accent);
+  }
+
+  .process-info { flex: 1; min-width: 0; }
+  .process-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .process-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .process-status {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+  .ps-done { background: rgba(95,206,168,0.15);  color: var(--teal-accent); }
+  .ps-ing  { background: rgba(91,192,235,0.15);  color: var(--blue-accent); }
+  .ps-wait { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+  /* ── Expert Matching Screen ── */
+  .expert-filter {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 20px 4px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .expert-filter::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-card);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-chip.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg-primary);
+  }
+
+  .expert-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .expert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .expert-card:active { background: var(--bg-card-light); }
+
+  .expert-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .expert-avatar {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .expert-meta { flex: 1; }
+  .expert-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    letter-spacing: -0.3px;
+  }
+  .expert-type {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .expert-rating {
+    text-align: right;
+  }
+  .expert-rating .stars {
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .expert-rating .count {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .expert-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .expert-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-secondary);
+  }
+
+  .expert-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-card);
+  }
+  .expert-info-row { font-size: 11px; color: var(--text-muted); }
+  .expert-info-row strong { color: var(--text-secondary); font-size: 12px; }
+
+  .btn-consult {
+    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(201,169,97,0.3);
+  }
+  .btn-consult:active { opacity: 0.85; }
+
+  /* ── Notification Screen ── */
+  .notif-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .notif-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 4px;
+  }
+  .notif-item.unread { background: rgba(201,169,97,0.06); border-left: 3px solid var(--gold); }
+  .notif-item:active { background: var(--bg-card-light); }
+
+  .notif-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .notif-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .notif-time {
+    font-size: 10px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .notif-date-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 16px 0 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Menu Overlay ── */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .menu-overlay.open { display: flex; }
+
+  .menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .menu-drawer {
+    position: absolute;
+    top: 0; right: 0;
+    width: 280px;
+    height: 100%;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-card);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.32,0,0.67,0);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .menu-overlay.open .menu-drawer {
+    transform: translateX(0);
+    transition: transform 0.3s cubic-bezier(0.33,1,0.68,1);
+  }
+
+  .menu-drawer-header {
+    padding: 56px 24px 24px;
+    border-bottom: 1px solid var(--border-card);
+  }
+  .menu-drawer-logo { font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .menu-drawer-tagline { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+  .menu-user-card {
+    margin: 16px 24px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+  }
+  .menu-user-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .menu-user-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .menu-user-sub  { font-size: 11px; color: var(--text-muted); }
+
+  .menu-section { padding: 8px 0; }
+  .menu-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px 8px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 24px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .menu-item:active { background: rgba(255,255,255,0.04); }
+  .menu-item.active { background: rgba(201,169,97,0.08); }
+  .menu-item.active .menu-item-label { color: var(--gold); font-weight: 700; }
+
+  .menu-item-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .menu-item-label { font-size: 14px; color: var(--text-secondary); flex: 1; }
+
+  .menu-divider { height: 1px; background: var(--border-card); margin: 8px 24px; }
+
+  /* ── Modal / Popup ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: flex-end;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+  }
+
+  .modal-sheet {
+    position: relative;
+    width: 100%;
+    background: var(--bg-secondary);
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 1px solid var(--border-card);
+    border-bottom: none;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.33,1,0.68,1);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.open .modal-sheet { transform: translateY(0); }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .modal-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.3px;
+  }
+  .form-input {
+    width: 100%;
+    height: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 14px;
+    padding: 0 14px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: var(--text-muted); }
+
+  .btn-primary {
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(201,169,97,0.3);
+    margin-top: 8px;
+  }
+  .btn-primary:active { opacity: 0.88; }
+
+  /* ── Empty State ── */
+  .empty-state {
+    text-align: center;
+    padding: 48px 32px;
+    color: var(--text-muted);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+  .empty-state p { font-size: 14px; line-height: 1.7; }
+
+  /* ── Page Header ── */
+  .page-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border-card);
+  }
+  .page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .page-subtitle { font-size: 13px; color: var(--text-muted); }
+
+  /* ── Progress Summary (Process Screen) ── */
+  .process-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 16px 20px;
+  }
+  .proc-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-sm);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .proc-stat .num { font-size: 22px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .proc-stat .lbl { font-size: 10px; color: var(--text-muted); }
+
+  /* misc */
+  .gold-text { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ════════════════════════════════
+       SCREEN 1: SPLASH
+  ════════════════════════════════ -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-bg-circle c1"></div>
+    <div class="splash-bg-circle c2"></div>
+
+    <div class="splash-top">
+      <div class="splash-logo-mark">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="#C9A961" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="30" cy="30" r="20" stroke="#C9A961" stroke-width="1.5" opacity="0.6"/>
+          <path d="M30 14 L30 46 M18 26 L42 26" stroke="#C9A961" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="30" cy="26" r="4" fill="#C9A961"/>
+          <path d="M22 36 Q26 42 30 36 Q34 42 38 36" stroke="#C9A961" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="splash-brand">한스톱케어</div>
+      <div class="splash-brand-en">ONE STOP CARE</div>
+      <div class="splash-divider"></div>
+      <div class="splash-tagline">
+        <strong>사후 정리,</strong><br>
+        가족의 마지막 혼란이 아니라,<br>
+        가족을 위한 <strong style="color: var(--gold);">마지막 배려</strong>로<br>
+        바꾸겠습니다.
+      </div>
+    </div>
+
+    <div class="splash-bottom">
+      <div class="splash-guarantee">
+        <div class="splash-guarantee-item">
+          <span class="num">4단계</span>
+          <span class="label">원스톱 프로세스</span>
+        </div>
+        <div class="splash-guarantee-sep"></div>
+        <div class="splash-guarantee-item">
+          <span class="num">30+</span>
+          <span class="label">처리 항목 자동화</span>
+        </div>
+        <div class="splash-guarantee-sep"></div>
+        <div class="splash-guarantee-item">
+          <span class="num">5종</span>
+          <span class="label">전문가 연결</span>
+        </div>
+      </div>
+      <button class="btn-start" onclick="showScreen('home')">
+        시작하기 <span class="arrow">→</span>
+      </button>
+      <span class="splash-terms">개인정보 보호정책 · 이용약관</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 2: HOME (DASHBOARD)
+  ════════════════════════════════ -->
+  <div id="screen-home" class="screen">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn active" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn" title="알림" onclick="showScreen('notifications')" id="notif-btn">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge"></span>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <!-- Hero Dashboard -->
+      <div class="dashboard-hero">
+        <div class="hero-greeting">안녕하세요</div>
+        <div class="hero-name"><span>김○○</span> 님의 사후정리 현황</div>
+        <div class="progress-section">
+          <div class="progress-label">
+            <span class="title">전체 진행률</span>
+            <span class="pct">38%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:38%"></div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num stat-done">12</div>
+            <div class="lbl">완료</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num stat-ing">7</div>
+            <div class="lbl">진행 중</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num stat-wait">13</div>
+            <div class="lbl">대기</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Menu -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">주요 메뉴</span>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="showScreen('info-register')">
+            <div class="quick-card-icon icon-gold">📋</div>
+            <div>
+              <div class="quick-card-title">생전 정보 등록</div>
+              <div class="quick-card-sub">금융·자산·디지털·개인 의향</div>
+            </div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="showScreen('process')">
+            <div class="quick-card-icon icon-blue">📑</div>
+            <div>
+              <div class="quick-card-title">사후정리 프로세스</div>
+              <div class="quick-card-sub">맞춤형 절차 확인</div>
+            </div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="showScreen('manage')">
+            <div class="quick-card-icon icon-teal">📊</div>
+            <div>
+              <div class="quick-card-title">진행 관리</div>
+              <div class="quick-card-sub">체크리스트·알림·담당자</div>
+            </div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="showScreen('experts')">
+            <div class="quick-card-icon icon-purple">🤝</div>
+            <div>
+              <div class="quick-card-title">전문가 매칭</div>
+              <div class="quick-card-sub">법무·세무·행정 전문가</div>
+            </div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urgent Items -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">📌 즉시 처리 필요</span>
+          <button class="section-more" onclick="showScreen('process')">전체보기</button>
+        </div>
+        <div class="urgent-list">
+          <div class="urgent-item" onclick="showScreen('process')">
+            <div class="urgent-dot dot-red"></div>
+            <div class="urgent-info">
+              <div class="urgent-title">은행 계좌 금융기관 신고</div>
+              <div class="urgent-deadline">기한 : 사망일로부터 3개월 이내</div>
+            </div>
+            <div class="urgent-tag tag-red">즉시</div>
+          </div>
+          <div class="urgent-item" onclick="showScreen('process')">
+            <div class="urgent-dot dot-orange"></div>
+            <div class="urgent-info">
+              <div class="urgent-title">보험금 청구 (생명보험 2건)</div>
+              <div class="urgent-deadline">미청구 시 소멸 위험</div>
+            </div>
+            <div class="urgent-tag tag-orange">1주 이내</div>
+          </div>
+          <div class="urgent-item" onclick="showScreen('process')">
+            <div class="urgent-dot dot-blue"></div>
+            <div class="urgent-info">
+              <div class="urgent-title">상속세 신고 납부</div>
+              <div class="urgent-deadline">사망일로부터 6개월 이내</div>
+            </div>
+            <div class="urgent-tag tag-blue">1개월 이내</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expert Progress -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">🧑‍💼 전문가 진행 현황</span>
+          <button class="section-more" onclick="showScreen('experts')">전체보기</button>
+        </div>
+        <div class="urgent-list">
+          <div class="urgent-item">
+            <div style="font-size:22px;">⚖️</div>
+            <div class="urgent-info">
+              <div class="urgent-title">이○○ 법무사 · 부동산 상속등기</div>
+              <div class="urgent-deadline">서류 제출 완료 → 등기 접수 대기 중</div>
+            </div>
+            <div class="urgent-tag tag-blue">진행 중</div>
+          </div>
+          <div class="urgent-item">
+            <div style="font-size:22px;">📊</div>
+            <div class="urgent-info">
+              <div class="urgent-title">박○○ 세무사 · 상속세 신고</div>
+              <div class="urgent-deadline">서류 검토 중</div>
+            </div>
+            <div class="urgent-tag tag-orange">대기</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Registration Status -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">📁 정보 등록 현황</span>
+          <button class="section-more" onclick="showScreen('info-register')">등록하기</button>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);padding:18px 16px;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;"><span>💰</span> 금융·보험·재산</span>
+              <span style="font-size:12px;color:var(--teal-accent);font-weight:600;">7/9 등록</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;"><span>💻</span> 디지털 자산</span>
+              <span style="font-size:12px;color:var(--gold);font-weight:600;">3/7 등록</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;"><span>💌</span> 개인 의향</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">1/6 등록</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 3: 생전 정보 등록
+  ════════════════════════════════ -->
+  <div id="screen-info-register" class="screen">
+    <div class="header">
+      <button class="header-back" title="뒤로" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn" title="알림" onclick="showScreen('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge"></span>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="page-header">
+        <div class="page-title">📋 생전 정보 등록</div>
+        <div class="page-subtitle">가족이 사후에 헤매지 않도록 핵심 정보를 미리 정리하세요</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div style="padding:16px 20px 0;">
+        <div class="progress-label">
+          <span class="title" style="font-size:13px;color:var(--text-secondary);">전체 등록 완료도</span>
+          <span class="pct">50%</span>
+        </div>
+        <div class="progress-track" style="height:8px;">
+          <div class="progress-fill" style="width:50%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">11개 항목 등록 완료 · 11개 항목 미등록</div>
+      </div>
+
+      <div class="section" style="margin-top:20px;">
+        <div class="info-categories">
+
+          <!-- 금융·보험·재산 -->
+          <div class="info-category-card">
+            <div class="info-cat-header" onclick="toggleCategory('cat-finance')">
+              <div class="info-cat-icon icon-gold">💰</div>
+              <div class="info-cat-text">
+                <div class="info-cat-title">금융·보험·재산</div>
+                <div class="info-cat-sub">은행·카드·부동산·보험 등</div>
+              </div>
+              <div class="info-cat-count">7/9</div>
+              <div class="info-cat-chevron" id="chev-cat-finance">›</div>
+            </div>
+            <div class="info-cat-items" id="cat-finance">
+              <div class="info-item-row">
+                <span class="info-item-label">은행 계좌</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">카드 정보</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">대출·채무</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">부동산</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">토지·건물</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">증권 계좌</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">보험 계약</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">자동이체</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">자동차</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <button class="btn-add-info" onclick="openModal('modal-add-info')">+ 항목 추가하기</button>
+            </div>
+          </div>
+
+          <!-- 디지털 자산 -->
+          <div class="info-category-card">
+            <div class="info-cat-header" onclick="toggleCategory('cat-digital')">
+              <div class="info-cat-icon icon-blue">💻</div>
+              <div class="info-cat-text">
+                <div class="info-cat-title">디지털 자산</div>
+                <div class="info-cat-sub">SNS·클라우드·가상자산·구독 등</div>
+              </div>
+              <div class="info-cat-count">3/7</div>
+              <div class="info-cat-chevron" id="chev-cat-digital">›</div>
+            </div>
+            <div class="info-cat-items" id="cat-digital">
+              <div class="info-item-row">
+                <span class="info-item-label">이메일</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">SNS</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">클라우드</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">가상자산 지갑</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">간편결제</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">포인트·마일리지</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">OTT·정기구독</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <button class="btn-add-info" onclick="openModal('modal-add-info')">+ 항목 추가하기</button>
+            </div>
+          </div>
+
+          <!-- 개인 의향 -->
+          <div class="info-category-card">
+            <div class="info-cat-header" onclick="toggleCategory('cat-personal')">
+              <div class="info-cat-icon icon-teal">💌</div>
+              <div class="info-cat-text">
+                <div class="info-cat-title">개인 의향</div>
+                <div class="info-cat-sub">장례방식·유언·연락처 등</div>
+              </div>
+              <div class="info-cat-count">1/6</div>
+              <div class="info-cat-chevron" id="chev-cat-personal">›</div>
+            </div>
+            <div class="info-cat-items" id="cat-personal">
+              <div class="info-item-row">
+                <span class="info-item-label">장례 방식</span>
+                <span class="info-item-status status-registered">등록완료</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">영정 사진</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">종교·제례 의향</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">주요 연락처</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">유언·메시지</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <div class="info-item-row">
+                <span class="info-item-label">묘지 선호</span>
+                <span class="info-item-status status-empty">미등록</span>
+              </div>
+              <button class="btn-add-info" onclick="openModal('modal-add-info')">+ 항목 추가하기</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 4: 사후정리 프로세스
+  ════════════════════════════════ -->
+  <div id="screen-process" class="screen">
+    <div class="header">
+      <button class="header-back" title="뒤로" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn" title="알림" onclick="showScreen('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge"></span>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="page-header">
+        <div class="page-title">📑 사후정리 프로세스</div>
+        <div class="page-subtitle">등록 정보를 바탕으로 맞춤 절차를 구성했습니다</div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="process-summary">
+        <div class="proc-stat">
+          <div class="num" style="color:var(--teal-accent)">12</div>
+          <div class="lbl">완료</div>
+        </div>
+        <div class="proc-stat">
+          <div class="num" style="color:var(--blue-accent)">7</div>
+          <div class="lbl">진행 중</div>
+        </div>
+        <div class="proc-stat">
+          <div class="num" style="color:var(--text-muted)">13</div>
+          <div class="lbl">대기</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="process-timeline">
+
+          <!-- 즉시 처리 -->
+          <div class="timeline-group">
+            <div class="timeline-group-header">
+              <span class="timeline-badge badge-urgent">🔴 즉시 처리</span>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check done">✓</div>
+              <div class="process-info">
+                <div class="process-title">사망 신고</div>
+                <div class="process-desc">동주민센터 · 사망진단서 첨부</div>
+              </div>
+              <span class="process-status ps-done">완료</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check done">✓</div>
+              <div class="process-info">
+                <div class="process-title">주민등록 말소</div>
+                <div class="process-desc">동주민센터 · 사망신고 시 동시처리 가능</div>
+              </div>
+              <span class="process-status ps-done">완료</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check ing">⋯</div>
+              <div class="process-info">
+                <div class="process-title">은행 계좌 금융기관 신고</div>
+                <div class="process-desc">각 은행 방문 또는 통합조회 서비스</div>
+              </div>
+              <span class="process-status ps-ing">진행 중</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">건강보험 자격 정리</div>
+                <div class="process-desc">국민건강보험공단 사망 신고</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+          </div>
+
+          <!-- 1주 이내 -->
+          <div class="timeline-group">
+            <div class="timeline-group-header">
+              <span class="timeline-badge badge-week">🟠 1주 이내</span>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">보험금 청구 (생명보험 2건)</div>
+                <div class="process-desc">사망일로부터 3년 소멸시효</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check done">✓</div>
+              <div class="process-info">
+                <div class="process-title">신용카드 해지</div>
+                <div class="process-desc">카드사 별도 해지 신청</div>
+              </div>
+              <span class="process-status ps-done">완료</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">자동이체·구독서비스 해지</div>
+                <div class="process-desc">OTT 3건, 정기구독 2건 확인</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check done">✓</div>
+              <div class="process-info">
+                <div class="process-title">국민연금 유족연금 신청</div>
+                <div class="process-desc">국민연금공단 지사 방문</div>
+              </div>
+              <span class="process-status ps-done">완료</span>
+            </div>
+          </div>
+
+          <!-- 1개월 이내 -->
+          <div class="timeline-group">
+            <div class="timeline-group-header">
+              <span class="timeline-badge badge-month">🔵 1개월 이내</span>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check ing">⋯</div>
+              <div class="process-info">
+                <div class="process-title">부동산 상속등기</div>
+                <div class="process-desc">법무사 연계 · 관할 등기소 접수</div>
+              </div>
+              <span class="process-status ps-ing">진행 중</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">자동차 이전 등록</div>
+                <div class="process-desc">차량등록사업소 · 이전등록 신청</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">디지털 계정 정리</div>
+                <div class="process-desc">SNS·이메일·클라우드 처리</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+          </div>
+
+          <!-- 장기 처리 -->
+          <div class="timeline-group">
+            <div class="timeline-group-header">
+              <span class="timeline-badge badge-longterm">⬜ 장기 처리</span>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check ing">⋯</div>
+              <div class="process-info">
+                <div class="process-title">상속세 신고 납부</div>
+                <div class="process-desc">세무사 연계 · 사망일로부터 6개월</div>
+              </div>
+              <span class="process-status ps-ing">진행 중</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">취득세 신고</div>
+                <div class="process-desc">상속 재산 취득세 · 지방세법</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">상속재산 분할 협의</div>
+                <div class="process-desc">상속인 전원 협의서 작성</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+            <div class="process-item" onclick="toggleCheck(this)">
+              <div class="process-check"></div>
+              <div class="process-info">
+                <div class="process-title">가족관계등록 정리</div>
+                <div class="process-desc">가족관계증명서 재발급 확인</div>
+              </div>
+              <span class="process-status ps-wait">대기</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 5: 진행 관리
+  ════════════════════════════════ -->
+  <div id="screen-manage" class="screen">
+    <div class="header">
+      <button class="header-back" title="뒤로" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn" title="알림" onclick="showScreen('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge"></span>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="page-header">
+        <div class="page-title">📊 통합 진행 관리</div>
+        <div class="page-subtitle">담당자·상태·기한을 한 곳에서 관리하세요</div>
+      </div>
+
+      <!-- 담당자별 현황 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">담당자별 업무 현황</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+
+          <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);padding:16px 18px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;">👤</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;">본인 (김○○)</div>
+                <div style="font-size:11px;color:var(--text-muted);">직접 처리 항목</div>
+              </div>
+              <div style="margin-left:auto;font-size:12px;color:var(--teal-accent);font-weight:700;">8완료 / 5대기</div>
+            </div>
+            <div class="progress-track" style="height:5px;">
+              <div class="progress-fill" style="width:62%;background:linear-gradient(90deg,var(--teal-accent),#7EDBB5)"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);padding:16px 18px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--bg-secondary);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;">⚖️</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;">이○○ 법무사</div>
+                <div style="font-size:11px;color:var(--text-muted);">부동산 상속등기 · 자동차 이전</div>
+              </div>
+              <div style="margin-left:auto;font-size:12px;color:var(--blue-accent);font-weight:700;">진행 중</div>
+            </div>
+            <div class="progress-track" style="height:5px;">
+              <div class="progress-fill" style="width:40%;background:linear-gradient(90deg,var(--bg-secondary),var(--blue-accent))"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);padding:16px 18px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--bg-secondary);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;">📊</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;">박○○ 세무사</div>
+                <div style="font-size:11px;color:var(--text-muted);">상속세·취득세 신고</div>
+              </div>
+              <div style="margin-left:auto;font-size:12px;color:var(--gold);font-weight:700;">대기</div>
+            </div>
+            <div class="progress-track" style="height:5px;">
+              <div class="progress-fill" style="width:15%;background:linear-gradient(90deg,var(--bg-secondary),var(--gold))"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 처리 기한 알림 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">⏰ 처리 기한 안내</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:22px;">🚨</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:700;color:#FF6B7A;">은행계좌 신고 D-3</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">기한 초과 시 계좌 동결 위험</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.2);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:22px;">⚠️</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:700;color:#FFA502;">보험금 청구 D-7</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">빠른 청구 권장</div>
+            </div>
+          </div>
+          <div style="background:rgba(91,192,235,0.08);border:1px solid rgba(91,192,235,0.2);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:22px;">📅</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:700;color:var(--blue-accent);">상속세 신고 D-142</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">세무사 상담 미리 진행 권장</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 완료·진행·대기 탭 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">전체 항목 현황</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button onclick="filterTasks(this,'all')" style="flex:1;padding:9px;background:var(--gold);border:none;border-radius:var(--radius-sm);color:var(--bg-primary);font-size:12px;font-weight:700;cursor:pointer;" id="filter-all">전체 (32)</button>
+          <button onclick="filterTasks(this,'done')" style="flex:1;padding:9px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:12px;font-weight:700;cursor:pointer;" id="filter-done">완료 (12)</button>
+          <button onclick="filterTasks(this,'ing')" style="flex:1;padding:9px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:12px;font-weight:700;cursor:pointer;" id="filter-ing">진행 (7)</button>
+          <button onclick="filterTasks(this,'wait')" style="flex:1;padding:9px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:12px;font-weight:700;cursor:pointer;" id="filter-wait">대기 (13)</button>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);overflow:hidden;">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border-card);display:flex;align-items:center;gap:12px;">
+            <span style="font-size:16px;">✅</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;">사망 신고</div>
+              <div style="font-size:11px;color:var(--text-muted);">본인 · 완료</div>
+            </div>
+            <span style="font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(95,206,168,0.15);color:var(--teal-accent);font-weight:600;">완료</span>
+          </div>
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border-card);display:flex;align-items:center;gap:12px;">
+            <span style="font-size:16px;">🔄</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;">부동산 상속등기</div>
+              <div style="font-size:11px;color:var(--text-muted);">이○○ 법무사 · 진행 중</div>
+            </div>
+            <span style="font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(91,192,235,0.15);color:var(--blue-accent);font-weight:600;">진행 중</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:16px;">⏳</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;">보험금 청구</div>
+              <div style="font-size:11px;color:var(--text-muted);">본인 · 1주 이내 처리</div>
+            </div>
+            <span style="font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--text-muted);font-weight:600;">대기</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 6: 전문가 매칭
+  ════════════════════════════════ -->
+  <div id="screen-experts" class="screen">
+    <div class="header">
+      <button class="header-back" title="뒤로" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn" title="알림" onclick="showScreen('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge"></span>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="page-header">
+        <div class="page-title">🤝 전문가 매칭</div>
+        <div class="page-subtitle">신뢰할 수 있는 전문가와 연결해 드립니다</div>
+      </div>
+
+      <!-- 필터 -->
+      <div class="expert-filter">
+        <button class="filter-chip active" onclick="setFilter(this)">전체</button>
+        <button class="filter-chip" onclick="setFilter(this)">법무사</button>
+        <button class="filter-chip" onclick="setFilter(this)">변호사</button>
+        <button class="filter-chip" onclick="setFilter(this)">세무사</button>
+        <button class="filter-chip" onclick="setFilter(this)">행정대행</button>
+        <button class="filter-chip" onclick="setFilter(this)">금융·보험</button>
+      </div>
+
+      <!-- 매칭 추천 배너 -->
+      <div style="margin:12px 20px;background:linear-gradient(135deg,var(--bg-card),var(--bg-secondary));border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:28px;">✨</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:3px;">맞춤 전문가 추천</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">등록 정보 기반으로 필요한 전문가를<br>자동 매칭해 드립니다</div>
+        </div>
+        <button onclick="openModal('modal-matching')" style="padding:9px 14px;background:var(--gold);border:none;border-radius:10px;color:var(--bg-primary);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">매칭 요청</button>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">추천 전문가</span>
+        </div>
+        <div class="expert-list">
+
+          <div class="expert-card">
+            <div class="expert-card-top">
+              <div class="expert-avatar">⚖️</div>
+              <div class="expert-meta">
+                <div class="expert-name">이○○ 법무사</div>
+                <div class="expert-type">법무사 · 상속 전문</div>
+              </div>
+              <div class="expert-rating">
+                <div class="stars">★★★★★</div>
+                <div class="count">리뷰 128건</div>
+              </div>
+            </div>
+            <div class="expert-tags">
+              <span class="expert-tag">부동산 상속등기</span>
+              <span class="expert-tag">자동차 이전</span>
+              <span class="expert-tag">가족관계등록</span>
+            </div>
+            <div class="expert-card-bottom">
+              <div class="expert-info-row">
+                <div><strong>경력 12년</strong> · 서울 강남구</div>
+                <div style="margin-top:3px;">상담료 <strong>무료</strong></div>
+              </div>
+              <button class="btn-consult" onclick="openModal('modal-consult')">상담 신청</button>
+            </div>
+          </div>
+
+          <div class="expert-card">
+            <div class="expert-card-top">
+              <div class="expert-avatar">📊</div>
+              <div class="expert-meta">
+                <div class="expert-name">박○○ 세무사</div>
+                <div class="expert-type">세무사 · 상속세 전문</div>
+              </div>
+              <div class="expert-rating">
+                <div class="stars">★★★★☆</div>
+                <div class="count">리뷰 94건</div>
+              </div>
+            </div>
+            <div class="expert-tags">
+              <span class="expert-tag">상속세 신고</span>
+              <span class="expert-tag">취득세</span>
+              <span class="expert-tag">양도소득세</span>
+            </div>
+            <div class="expert-card-bottom">
+              <div class="expert-info-row">
+                <div><strong>경력 9년</strong> · 서울 서초구</div>
+                <div style="margin-top:3px;">초기 상담 <strong>무료</strong></div>
+              </div>
+              <button class="btn-consult" onclick="openModal('modal-consult')">상담 신청</button>
+            </div>
+          </div>
+
+          <div class="expert-card">
+            <div class="expert-card-top">
+              <div class="expert-avatar">🏛️</div>
+              <div class="expert-meta">
+                <div class="expert-name">최○○ 변호사</div>
+                <div class="expert-type">변호사 · 상속법 전문</div>
+              </div>
+              <div class="expert-rating">
+                <div class="stars">★★★★★</div>
+                <div class="count">리뷰 57건</div>
+              </div>
+            </div>
+            <div class="expert-tags">
+              <span class="expert-tag">상속 분쟁</span>
+              <span class="expert-tag">유언장 검토</span>
+              <span class="expert-tag">법률 자문</span>
+            </div>
+            <div class="expert-card-bottom">
+              <div class="expert-info-row">
+                <div><strong>경력 15년</strong> · 서울 종로구</div>
+                <div style="margin-top:3px;">첫 상담 <strong>30분 무료</strong></div>
+              </div>
+              <button class="btn-consult" onclick="openModal('modal-consult')">상담 신청</button>
+            </div>
+          </div>
+
+          <div class="expert-card">
+            <div class="expert-card-top">
+              <div class="expert-avatar">📋</div>
+              <div class="expert-meta">
+                <div class="expert-name">정○○ 행정사</div>
+                <div class="expert-type">행정 대행 전문가</div>
+              </div>
+              <div class="expert-rating">
+                <div class="stars">★★★★☆</div>
+                <div class="count">리뷰 71건</div>
+              </div>
+            </div>
+            <div class="expert-tags">
+              <span class="expert-tag">각종 신고 대행</span>
+              <span class="expert-tag">서류 처리</span>
+              <span class="expert-tag">금융기관 신고</span>
+            </div>
+            <div class="expert-card-bottom">
+              <div class="expert-info-row">
+                <div><strong>경력 7년</strong> · 전국 방문 가능</div>
+                <div style="margin-top:3px;">상담료 <strong>무료</strong></div>
+              </div>
+              <button class="btn-consult" onclick="openModal('modal-consult')">상담 신청</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       SCREEN 7: 알림
+  ════════════════════════════════ -->
+  <div id="screen-notifications" class="screen">
+    <div class="header">
+      <button class="header-back" title="뒤로" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-brand" onclick="showScreen('splash')">한스톱케어</div>
+      <div class="header-actions">
+        <button class="header-btn" title="메인" onclick="showScreen('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </button>
+        <button class="header-btn active" title="알림" onclick="showScreen('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </button>
+        <button class="header-btn" title="메뉴" onclick="openMenu()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="page-header">
+        <div class="page-title">🔔 알림</div>
+        <div class="page-subtitle" id="notif-count-label">읽지 않은 알림 3건</div>
+      </div>
+
+      <div class="section">
+        <div class="notif-list">
+          <div class="notif-date-label">오늘</div>
+
+          <div class="notif-item unread">
+            <div class="notif-icon" style="background:rgba(255,71,87,0.12);">🚨</div>
+            <div class="notif-body">
+              <div class="notif-title">은행 계좌 신고 기한 임박</div>
+              <div class="notif-desc">3일 이내에 금융기관 신고를 완료하세요. 기한 초과 시 계좌 동결 가능성이 있습니다.</div>
+            </div>
+            <div class="notif-time">방금</div>
+          </div>
+
+          <div class="notif-item unread">
+            <div class="notif-icon" style="background:rgba(91,192,235,0.12);">⚖️</div>
+            <div class="notif-body">
+              <div class="notif-title">이○○ 법무사 진행 업데이트</div>
+              <div class="notif-desc">부동산 상속등기 서류 제출이 완료되었습니다. 등기 접수까지 3~5 영업일 소요 예정입니다.</div>
+            </div>
+            <div class="notif-time">1시간 전</div>
+          </div>
+
+          <div class="notif-item unread">
+            <div class="notif-icon" style="background:rgba(201,169,97,0.12);">📋</div>
+            <div class="notif-body">
+              <div class="notif-title">새로운 처리 항목 추가됨</div>
+              <div class="notif-desc">디지털 자산 정리 항목이 사후정리 프로세스에 추가되었습니다.</div>
+            </div>
+            <div class="notif-time">3시간 전</div>
+          </div>
+
+          <div class="notif-date-label" style="margin-top:16px;">어제</div>
+
+          <div class="notif-item">
+            <div class="notif-icon" style="background:rgba(95,206,168,0.12);">✅</div>
+            <div class="notif-body">
+              <div class="notif-title">국민연금 유족연금 신청 완료</div>
+              <div class="notif-desc">국민연금 유족연금 신청이 완료 처리되었습니다.</div>
+            </div>
+            <div class="notif-time">어제 14:30</div>
+          </div>
+
+          <div class="notif-item">
+            <div class="notif-icon" style="background:rgba(155,122,255,0.12);">🤝</div>
+            <div class="notif-body">
+              <div class="notif-title">박○○ 세무사 매칭 완료</div>
+              <div class="notif-desc">상속세 신고를 위한 세무사 매칭이 완료되었습니다. 상담 일정을 잡아보세요.</div>
+            </div>
+            <div class="notif-time">어제 10:15</div>
+          </div>
+
+          <div class="notif-date-label" style="margin-top:16px;">5월 7일</div>
+
+          <div class="notif-item">
+            <div class="notif-icon" style="background:rgba(255,255,255,0.06);">📊</div>
+            <div class="notif-body">
+              <div class="notif-title">사후정리 프로세스 자동 생성 완료</div>
+              <div class="notif-desc">등록된 정보를 바탕으로 32개 처리 항목이 자동으로 구성되었습니다.</div>
+            </div>
+            <div class="notif-time">5/7 09:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       MENU OVERLAY
+  ════════════════════════════════ -->
+  <div class="menu-overlay" id="menu-overlay">
+    <div class="menu-backdrop" onclick="closeMenu()"></div>
+    <div class="menu-drawer">
+      <div class="menu-drawer-header">
+        <div class="menu-drawer-logo">한스톱케어</div>
+        <div class="menu-drawer-tagline">생전 등록부터 전문가 연결까지<br>원스톱 사후정리 플랫폼</div>
+      </div>
+
+      <div class="menu-user-card">
+        <div class="menu-user-avatar">👤</div>
+        <div>
+          <div class="menu-user-name">김○○ 님</div>
+          <div class="menu-user-sub">사후정리 진행 중 · 38% 완료</div>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-section-label">주요 기능</div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('home')">
+          <div class="menu-item-icon icon-gold">🏠</div>
+          <span class="menu-item-label">홈 대시보드</span>
+        </div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('info-register')">
+          <div class="menu-item-icon icon-gold">📋</div>
+          <span class="menu-item-label">생전 정보 등록</span>
+        </div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('process')">
+          <div class="menu-item-icon icon-blue">📑</div>
+          <span class="menu-item-label">사후정리 프로세스</span>
+        </div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('manage')">
+          <div class="menu-item-icon icon-teal">📊</div>
+          <span class="menu-item-label">통합 진행 관리</span>
+        </div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('experts')">
+          <div class="menu-item-icon icon-purple">🤝</div>
+          <span class="menu-item-label">전문가 매칭</span>
+        </div>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <div class="menu-section">
+        <div class="menu-section-label">계정</div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('notifications')">
+          <div class="menu-item-icon" style="background:rgba(255,71,87,0.12);">🔔</div>
+          <span class="menu-item-label">알림</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon" style="background:rgba(255,255,255,0.06);">⚙️</div>
+          <span class="menu-item-label">설정</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon" style="background:rgba(255,255,255,0.06);">🔒</div>
+          <span class="menu-item-label">보안·개인정보</span>
+        </div>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <div class="menu-section">
+        <div class="menu-section-label">지원</div>
+        <div class="menu-item">
+          <div class="menu-item-icon" style="background:rgba(255,255,255,0.06);">❓</div>
+          <span class="menu-item-label">도움말</span>
+        </div>
+        <div class="menu-item" onclick="closeMenu(); showScreen('splash')">
+          <div class="menu-item-icon" style="background:rgba(255,255,255,0.06);">←</div>
+          <span class="menu-item-label">처음 화면으로</span>
+        </div>
+      </div>
+
+      <div style="padding:24px;margin-top:auto;">
+        <div style="font-size:10px;color:var(--text-muted);line-height:1.6;text-align:center;">
+          한스톱케어 v1.0 MVP<br>
+          © 2026 ONE STOP CARE · 개인정보처리방침
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       MODALS
+  ════════════════════════════════ -->
+
+  <!-- 정보 추가 모달 -->
+  <div class="modal-overlay" id="modal-add-info">
+    <div class="modal-backdrop" onclick="closeModal('modal-add-info')"></div>
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">항목 등록</div>
+      <div class="modal-subtitle">정보를 입력하면 사후정리 프로세스에 자동 반영됩니다</div>
+      <div class="form-group">
+        <label class="form-label">항목명</label>
+        <input type="text" class="form-input" placeholder="예: KB국민은행 통장">
+      </div>
+      <div class="form-group">
+        <label class="form-label">기관명 / 플랫폼</label>
+        <input type="text" class="form-input" placeholder="예: KB국민은행">
+      </div>
+      <div class="form-group">
+        <label class="form-label">메모 (선택)</label>
+        <input type="text" class="form-input" placeholder="유족에게 전달할 내용">
+      </div>
+      <button class="btn-primary" onclick="closeModal('modal-add-info')">저장하기</button>
+    </div>
+  </div>
+
+  <!-- 상담 신청 모달 -->
+  <div class="modal-overlay" id="modal-consult">
+    <div class="modal-backdrop" onclick="closeModal('modal-consult')"></div>
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">상담 신청</div>
+      <div class="modal-subtitle">전문가와의 첫 상담은 무료입니다</div>
+      <div class="form-group">
+        <label class="form-label">상담 희망 날짜</label>
+        <input type="date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">연락처</label>
+        <input type="tel" class="form-input" placeholder="010-0000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">상담 내용 (선택)</label>
+        <input type="text" class="form-input" placeholder="문의사항을 간략히 입력해주세요">
+      </div>
+      <button class="btn-primary" onclick="closeModal('modal-consult')">상담 신청하기</button>
+    </div>
+  </div>
+
+  <!-- 매칭 요청 모달 -->
+  <div class="modal-overlay" id="modal-matching">
+    <div class="modal-backdrop" onclick="closeModal('modal-matching')"></div>
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">맞춤 전문가 매칭</div>
+      <div class="modal-subtitle">등록 정보를 기반으로 최적 전문가를 연결합니다</div>
+      <div style="background:var(--bg-card);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px;">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;font-weight:600;">매칭 필요 전문가 (자동 분석)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+            <span>⚖️</span> <span style="flex:1;color:var(--text-secondary);">법무사</span> <span style="color:var(--gold);font-size:11px;font-weight:600;">부동산·차량 등기</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+            <span>📊</span> <span style="flex:1;color:var(--text-secondary);">세무사</span> <span style="color:var(--gold);font-size:11px;font-weight:600;">상속세 신고</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">연락처</label>
+        <input type="tel" class="form-input" placeholder="010-0000-0000">
+      </div>
+      <button class="btn-primary" onclick="closeModal('modal-matching')">매칭 요청하기</button>
+    </div>
+  </div>
+
+</div><!-- /app-shell -->
+
+<script>
+  // ── Navigation ──
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // ── Menu ──
+  function openMenu() {
+    document.getElementById('menu-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    document.getElementById('menu-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Modal ──
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Category Toggle ──
+  function toggleCategory(id) {
+    const items = document.getElementById(id);
+    const chev  = document.getElementById('chev-' + id);
+    const isOpen = items.classList.contains('open');
+    items.classList.toggle('open');
+    chev.style.transform = isOpen ? '' : 'rotate(90deg)';
+  }
+
+  // ── Process Checklist Toggle ──
+  function toggleCheck(item) {
+    const check  = item.querySelector('.process-check');
+    const status = item.querySelector('.process-status');
+    if (check.classList.contains('done')) {
+      check.classList.remove('done');
+      check.classList.add('ing');
+      check.textContent = '⋯';
+      status.className = 'process-status ps-ing';
+      status.textContent = '진행 중';
+    } else if (check.classList.contains('ing')) {
+      check.classList.remove('ing');
+      check.textContent = '';
+      status.className = 'process-status ps-wait';
+      status.textContent = '대기';
+    } else {
+      check.classList.add('done');
+      check.textContent = '✓';
+      status.className = 'process-status ps-done';
+      status.textContent = '완료';
+    }
+  }
+
+  // ── Expert Filter ──
+  function setFilter(btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ── Task Filter ──
+  function filterTasks(btn, type) {
+    ['all','done','ing','wait'].forEach(t => {
+      const el = document.getElementById('filter-' + t);
+      if (el) {
+        el.style.background = 'var(--bg-card)';
+        el.style.border = '1px solid var(--border-card)';
+        el.style.color = 'var(--text-secondary)';
+      }
+    });
+    btn.style.background = 'var(--gold)';
+    btn.style.border = '1px solid var(--gold)';
+    btn.style.color = 'var(--bg-primary)';
+  }
+
+  // ── Progress Bar Animation on load ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.progress-fill').forEach(el => {
+        el.style.transition = 'width 1.2s ease';
+      });
+    }, 100);
+  });
+</script>
+</body>
+</html>
